@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-23",
+  "title": "Today's plan",
+  "subtitle": "A focused day, with room to breathe.",
+  "updatedAt": "2026-12-23T08:00:00+00:00",
+  "tasks": [
+    {
+      "id": "promo-video",
+      "title": "Promo video for presentation",
+      "description": "Work on the promo video and finish the next meaningful section.",
+      "category": "College",
+      "priority": "high",
+      "dependencies": [],
+      "availability": {
+        "type": "always"
+      }
+    },
+    {
+      "id": "lighting-design",
+      "title": "Lighting design for first song",
+      "description": "Develop the lighting concept, looks and cue ideas for the first song.",
+      "category": "College",
+      "priority": "high",
+      "dependencies": [],
+      "availability": {
+        "type": "always"
+      }
+    },
+    {
+      "id": "sensor-bar",
+      "title": "Set up sensor bar",
+      "description": "When the Amazon delivery arrives, connect it and test that it works.",
+      "category": "Personal projects",
+      "priority": "medium",
+      "dependencies": [],
+      "availability": {
+        "type": "event",
+        "label": "Waiting for delivery"
+      }
+    },
+    {
+      "id": "free-time",
+      "title": "Chill for the rest of the day",
+      "description": "The important jobs are handled. Enjoy doing whatever you want.",
+      "category": "Free time",
+      "priority": "low",
+      "dependencies": [
+        "promo-video",
+        "lighting-design",
+        "sensor-bar"
+      ],
+      "availability": {
+        "type": "dependencies"
+      }
+    }
+  ]
+}
