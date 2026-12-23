@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Activity, AlertCircle, ArrowRight, Bell, CalendarDays, Check, CheckCircle2, Circle, Clock3, Cloud, Command, Download, Flame, Layers3, LockKeyhole, Moon, Plus, RefreshCw, Settings2, Sparkles, Sun, Trash2, Zap } from "lucide-react";
+import type { ReactNode } from "react";
+import { Activity, AlertCircle, ArrowRight, Bell, CalendarDays, Check, CheckCircle2, Circle, Clock3, Cloud, Command, Download, Flame, Layers3, LockKeyhole, Moon, Plus, RefreshCw, Settings2, Sparkles, Trash2, Zap } from "lucide-react";
 const colors = [
 ["Void Black","#0C0C0C","Page background"],["Panel Charcoal","#161414","Cards and panels"],["Raised Surface","#201B1B","Elevated elements"],["Signal Crimson","#E00020","Primary actions"],["Deep Crimson","#A80018","Pressed states"],["Alert Orange","#F04410","Waiting tasks"],["Completion Green","#209030","Completed tasks"],["Primary Text","#F5F5F5","Headings"],["Secondary Text","#B5B5B5","Descriptions"],["Muted Text","#777777","Metadata"],["Subtle Border","#303030","Dividers"],["Default Border","#454545","Component outlines"]];
 function Swatch({item}:{item:string[]}) { const [copied,setCopied]=useState(false); return <button className="swatch" onClick={()=>{void navigator.clipboard?.writeText(item[1]);setCopied(true);window.setTimeout(()=>setCopied(false),1200)}}><i style={{background:item[1]}}/><span><b>{item[0]}</b><code>{copied?"COPIED":item[1]}</code><small>{item[2]}</small></span></button>; }
@@ -33,4 +34,4 @@ return <main className="guide-shell">
 <footer className="guide-footer"><span><i/> DAYFLOW DESIGN SYSTEM / COMPONENTS READY</span><span><Flame/> GEOMETRIC CRIMSON</span></footer></main>;
 }
 function SectionTitle({index,title,note}:{index:string;title:string;note:string}){return <div className="guide-section-title"><b>{index}</b><div><h2>{title}</h2><p>{note}</p></div></div>}
-function Task({icon,tag,title,desc,tone=""}:{icon:React.ReactNode;tag:string;title:string;desc:string;tone?:string}){return <article className={"demo-task "+tone}><span className="task-icon">{icon}</span><div><label>{tag}</label><h3>{title}</h3><p>{desc}</p></div><ArrowRight className="task-arrow"/></article>}
+function Task({icon,tag,title,desc,tone=""}:{icon:ReactNode;tag:string;title:string;desc:string;tone?:string}){return <article className={"demo-task "+tone}><span className="task-icon">{icon}</span><div><label>{tag}</label><h3>{title}</h3><p>{desc}</p></div><ArrowRight className="task-arrow"/></article>}
